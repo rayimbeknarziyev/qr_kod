@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>QR yaratish</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+<body>
+
+<h2>O‘quvchi uchun QR yaratish</h2>
+
+<input id="certId" placeholder="Masalan: AZIZ001">
+<button onclick="generateQR()">QR yaratish</button>
+
+<div id="qrcode"></div>
+
+<script>
+  function generateQR() {
+    const id = document.getElementById("certId").value;
+
+    if (!id) {
+      alert("ID kiriting");
+      return;
+    }
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    const url = `https://my-center.uz/verify.html?id=${id}`;
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: url,
+      width: 200,
+      height: 200
+    });
+  }
+</script>
+
+</body>
+</html>
